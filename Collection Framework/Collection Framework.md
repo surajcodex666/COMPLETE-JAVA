@@ -1362,3 +1362,617 @@ Next Topic:
 ➡️ Capacity
 ➡️ Rehashing
 ➡️ Java 8 Optimizations
+---
+
+# Day 03 - Java Collections Framework Revision
+# Topic: HashMap Basics
+
+> Level: Beginner → Interview Ready
+> Goal: Understand what HashMap is, how it stores data, and how to use its basic operations.
+
+---
+
+# Topics Covered
+
+1. What is HashMap?
+2. Why do we need HashMap?
+3. Key-Value Pairs
+4. Creating a HashMap
+5. put()
+6. get()
+7. remove()
+8. containsKey()
+9. containsValue()
+10. size()
+11. Duplicate Keys vs Duplicate Values
+12. Why hashCode() is called before equals()
+13. Interview Questions
+
+---
+
+# 1. What is a HashMap?
+
+## Definition
+
+A HashMap is a class in the Java Collections Framework that stores data in the form of **Key-Value pairs**.
+
+Example:
+
+```
+Roll No    Student
+
+101   →   Suraj
+102   →   Rahul
+103   →   Aman
+```
+
+Unlike a List, where data is stored by index, a HashMap stores data using a **key**.
+
+---
+
+## Real-Life Examples
+
+### Student Database
+
+```
+101 → Suraj
+102 → Rahul
+103 → Aman
+```
+
+### Product Price List
+
+```
+Laptop → 70000
+Phone  → 30000
+Mouse  → 800
+```
+
+### Login System
+
+```
+Username → Password
+```
+
+### JSON Object
+
+```json
+{
+    "name": "Suraj",
+    "age": 19
+}
+```
+
+Many Java frameworks internally represent this as:
+
+```java
+Map<String, Object>
+```
+
+---
+
+# 2. Creating a HashMap
+
+```java
+HashMap<Integer, String> students = new HashMap<>();
+```
+
+Explanation:
+
+```java
+HashMap<Integer, String>
+```
+
+means
+
+```
+Key Type   → Integer
+
+Value Type → String
+```
+
+---
+
+# 3. Adding Data
+
+Method
+
+```java
+put(key, value)
+```
+
+Example
+
+```java
+HashMap<Integer, String> students = new HashMap<>();
+
+students.put(101, "Suraj");
+students.put(102, "Rahul");
+students.put(103, "Aman");
+```
+
+Map
+
+```
+101 → Suraj
+
+102 → Rahul
+
+103 → Aman
+```
+
+Average Time Complexity
+
+```
+O(1)
+```
+
+---
+
+# 4. Getting Data
+
+Method
+
+```java
+get(key)
+```
+
+Example
+
+```java
+System.out.println(students.get(102));
+```
+
+Output
+
+```
+Rahul
+```
+
+Average Time Complexity
+
+```
+O(1)
+```
+
+---
+
+# 5. Removing Data
+
+Method
+
+```java
+remove(key)
+```
+
+Example
+
+```java
+students.remove(101);
+```
+
+Result
+
+```
+102 → Rahul
+
+103 → Aman
+```
+
+Average Time Complexity
+
+```
+O(1)
+```
+
+---
+
+# 6. containsKey()
+
+Checks whether a particular key exists.
+
+Example
+
+```java
+students.containsKey(102);
+```
+
+Output
+
+```
+true
+```
+
+---
+
+# 7. containsValue()
+
+Checks whether a value exists.
+
+Example
+
+```java
+students.containsValue("Rahul");
+```
+
+Output
+
+```
+true
+```
+
+---
+
+# 8. size()
+
+Returns the number of key-value pairs.
+
+Example
+
+```java
+students.size();
+```
+
+Output
+
+```
+3
+```
+
+---
+
+# 9. Duplicate Keys vs Duplicate Values
+
+## Duplicate Keys
+
+```java
+HashMap<Integer, String> map = new HashMap<>();
+
+map.put(1, "Java");
+map.put(1, "Spring");
+```
+
+Final Map
+
+```
+1 → Spring
+```
+
+Reason:
+
+The key already exists.
+
+HashMap updates the value instead of creating a new entry.
+
+---
+
+## Duplicate Values
+
+```java
+HashMap<Integer, String> map = new HashMap<>();
+
+map.put(1, "Java");
+map.put(2, "Java");
+```
+
+Result
+
+```
+1 → Java
+
+2 → Java
+```
+
+This is valid because values can be duplicated.
+
+---
+
+# Rule to Remember
+
+```
+Duplicate Keys
+
+❌ Not Allowed
+
+Duplicate Values
+
+✅ Allowed
+```
+
+---
+
+# 10. Why hashCode() is called before equals()
+
+Suppose we insert
+
+```java
+map.put(101, "Suraj");
+```
+
+HashMap performs:
+
+```
+put()
+
+↓
+
+hashCode()
+
+↓
+
+Find Bucket
+
+↓
+
+Bucket Empty?
+
+↓
+
+Store
+```
+
+---
+
+Suppose another key maps to the same bucket.
+
+Then Java performs
+
+```
+hashCode()
+
+↓
+
+Bucket
+
+↓
+
+equals()
+
+↓
+
+Same Key?
+
+↓
+
+Update Value
+
+Else
+
+Store New Entry
+```
+
+---
+
+# Complete Flow
+
+```
+put(key, value)
+       │
+       ▼
+hashCode()
+       │
+       ▼
+Find Bucket
+       │
+       ▼
+Bucket Empty?
+       │
+       ├── Yes
+       │      │
+       │      ▼
+       │   Store Entry
+       │
+       └── No
+              │
+              ▼
+          equals()
+              │
+      ┌───────┴────────┐
+      │                │
+      ▼                ▼
+ Same Key        Different Key
+      │                │
+      ▼                ▼
+Update Value      Store Entry
+```
+
+---
+
+# Why not call equals() first?
+
+Imagine a HashMap containing one million entries.
+
+If Java compared every key using equals(),
+
+Searching becomes
+
+```
+O(n)
+```
+
+which is slow.
+
+Using hashCode(),
+
+Java directly jumps to the correct bucket.
+
+Average Time Complexity
+
+```
+O(1)
+```
+
+---
+
+# HashMap Properties
+
+| Property | Value |
+|-----------|-------|
+| Stores | Key-Value Pairs |
+| Duplicate Keys | ❌ No |
+| Duplicate Values | ✅ Yes |
+| Null Key | ✅ One |
+| Null Values | ✅ Multiple |
+| Ordered | ❌ No |
+| Thread Safe | ❌ No |
+
+---
+
+# Time Complexity
+
+| Operation | Average | Worst |
+|------------|---------|--------|
+| put() | O(1) | O(n) |
+| get() | O(1) | O(n) |
+| remove() | O(1) | O(n) |
+| containsKey() | O(1) | O(n) |
+| containsValue() | O(n) | O(n) |
+
+> Note: `containsValue()` is O(n) because it may need to scan all values.
+
+---
+
+# Interview Questions
+
+### Q1. What does HashMap store?
+
+Answer:
+
+Key-Value pairs.
+
+---
+
+### Q2. Can HashMap have duplicate keys?
+
+Answer:
+
+No.
+
+---
+
+### Q3. Can HashMap have duplicate values?
+
+Answer:
+
+Yes.
+
+---
+
+### Q4. What happens if we insert the same key again?
+
+Answer:
+
+The old value is replaced with the new value.
+
+---
+
+### Q5. Which is called first?
+
+```
+hashCode()
+
+or
+
+equals()
+```
+
+Answer:
+
+hashCode()
+
+---
+
+### Q6. Why is hashCode() called before equals()?
+
+Answer:
+
+hashCode() quickly finds the correct bucket. equals() is then used only to compare keys within that bucket if necessary.
+
+---
+
+### Q7. Does HashMap maintain insertion order?
+
+Answer:
+
+No.
+
+Use LinkedHashMap if insertion order is required.
+
+---
+
+# Common Beginner Mistakes
+
+❌ Thinking duplicate keys create new entries.
+
+Correct:
+
+Existing value is updated.
+
+---
+
+❌ Thinking duplicate values are not allowed.
+
+Correct:
+
+Duplicate values are allowed.
+
+---
+
+❌ Thinking HashMap searches every key.
+
+Correct:
+
+HashMap uses hashing to jump directly to the correct bucket.
+
+---
+
+# Today's Revision Cheat Sheet
+
+✔ HashMap stores Key-Value pairs.
+
+✔ Keys must be unique.
+
+✔ Values can be duplicated.
+
+✔ put() inserts or updates.
+
+✔ get() retrieves a value using a key.
+
+✔ remove() deletes an entry.
+
+✔ containsKey() checks keys.
+
+✔ containsValue() checks values.
+
+✔ hashCode() is called before equals().
+
+✔ hashCode() finds the bucket.
+
+✔ equals() compares keys only when needed.
+
+---
+
+# Today's Progress
+
+## Collections Framework
+
+- [x] HashMap Introduction
+- [x] Key-Value Pairs
+- [x] put()
+- [x] get()
+- [x] remove()
+- [x] containsKey()
+- [x] containsValue()
+- [x] Duplicate Keys
+- [x] Duplicate Values
+- [x] hashCode() before equals()
+
+Next Topic:
+
+➡️ Internal Working of HashMap
+➡️ Node<K,V>
+➡️ Bucket Array
+➡️ Capacity
+➡️ Load Factor
+➡️ Rehashing
+➡️ Treeification (Java 8)
